@@ -1,0 +1,32 @@
+[package]
+name = "gha-lint"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Static analyzer for GitHub Actions workflows. It scans `.github/workflows/*.yml` / `*.yaml`, parses YAML, and runs deterministic checks. It **DOES NOT** include network requests, dry-runs, or command execution. It's a **linter**. So no network requests, no dry-run, no command execution."
+repository = "https://github.com/thegreatbey/gha-lint"
+homepage = "https://github.com/thegreatbey/gha-lint"
+readme= "README.md"
+keywords = ["github-actions", "ci", "workflow", "yaml", "linter"]
+exclude = [ ".github/", "target/", ".vscode/", ".idea/"]
+
+[lib]
+name = "gha_lint"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gha-lint"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+walkdir = "2.5"
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1.0"
+thiserror = "1.0"
+camino = "1.1"
+console = "0.15"
+once_cell = "1.20"
+

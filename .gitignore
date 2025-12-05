@@ -1,0 +1,15 @@
+# Build artifacts
+/target/
+
+# Editors/IDE
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ignore lockfile for library crates
+Cargo.lock
+
+
