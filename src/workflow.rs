@@ -62,7 +62,7 @@ pub fn as_str(value: &Value) -> Option<&str> {
 	}
 }
 
-pub fn iter_jobs<'a>(root: &'a Value) -> Option<Vec<(&'a String, &'a Value)>> {
+pub fn iter_jobs(root: &Value) -> Option<Vec<(&String, &Value)>> {
 	let jobs = mapping_get(root, "jobs")?;
 	match jobs {
 		Value::Mapping(map) => {
@@ -78,7 +78,7 @@ pub fn iter_jobs<'a>(root: &'a Value) -> Option<Vec<(&'a String, &'a Value)>> {
 	}
 }
 
-pub fn job_steps<'a>(job: &'a Value) -> Option<&'a Vec<Value>> {
+pub fn job_steps(job: &Value) -> Option<&Vec<Value>> {
 	let steps = mapping_get(job, "steps")?;
 	match steps {
 		Value::Sequence(seq) => Some(seq),
